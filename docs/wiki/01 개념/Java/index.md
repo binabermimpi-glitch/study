@@ -43,12 +43,9 @@ last_updated: 2026-10-10
 ## 5단계 — 클래스와 객체
 
 - [클래스와 접근 제한자](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%ED%81%B4%EB%9E%98%EC%8A%A4%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A0%9C%ED%95%9C%EC%9E%90>)
-- [객체 생성과 초기화 순서](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%EA%B0%9D%EC%B2%B4%20%EC%83%9D%EC%84%B1%EA%B3%BC%20%EC%B4%88%EA%B8%B0%ED%99%94%20%EC%88%9C%EC%84%9C>)
-- [생성자와 생성자 오버로딩](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%EC%83%9D%EC%84%B1%EC%9E%90%EC%99%80%20%EC%83%9D%EC%84%B1%EC%9E%90%20%EC%98%A4%EB%B2%84%EB%A1%9C%EB%94%A9>)
-- [this 참조](</wiki/01%20%EA%B0%9C%EB%85%90/Java/this%20%EC%B0%B8%EC%A1%B0>)
+- [객체 생성·생성자·this](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%EA%B0%9D%EC%B2%B4%20%EC%83%9D%EC%84%B1%C2%B7%EC%83%9D%EC%84%B1%EC%9E%90%C2%B7this>)
 - [static과 인스턴스 멤버](</wiki/01%20%EA%B0%9C%EB%85%90/Java/static%EA%B3%BC%20%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4%20%EB%A9%A4%EB%B2%84>)
-- [캡슐화와 Getter Setter](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%EC%BA%A1%EC%8A%90%ED%99%94%EC%99%80%20Getter%20Setter>)
-- [가변 객체와 불변 객체](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%EA%B0%80%EB%B3%80%20%EA%B0%9D%EC%B2%B4%EC%99%80%20%EB%B6%88%EB%B3%80%20%EA%B0%9D%EC%B2%B4>)
+- [캡슐화와 객체 상태 변경](</wiki/01%20%EA%B0%9C%EB%85%90/Java/%EC%BA%A1%EC%8A%90%ED%99%94%EC%99%80%20%EA%B0%9D%EC%B2%B4%20%EC%83%81%ED%83%9C%20%EB%B3%80%EA%B2%BD>)
 - [Object 클래스](</wiki/01%20%EA%B0%9C%EB%85%90/Java/Object%20%ED%81%B4%EB%9E%98%EC%8A%A4>)
 - [JVM 메모리와 가비지 컬렉션](</wiki/01%20%EA%B0%9C%EB%85%90/Java/JVM%20%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20%EA%B0%80%EB%B9%84%EC%A7%80%20%EC%BB%AC%EB%A0%89%EC%85%98>)
 - [DTO와 record](</wiki/01%20%EA%B0%9C%EB%85%90/Java/DTO%EC%99%80%20record>)

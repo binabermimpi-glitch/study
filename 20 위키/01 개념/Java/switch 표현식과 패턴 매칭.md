@@ -19,7 +19,7 @@ updated: 2026-10-10
 
 ## Java 배열 반복문 패턴 매칭 복습
 
-### 13. 패턴 매칭 switch
+### 1. 패턴 매칭 switch
 
 ```java
 Object obj = "monkey";
@@ -63,7 +63,7 @@ String 변수 s로 사용
 ---
 
 
-### 14. switch의 when
+### 2. switch의 when
 
 ```java
 case String s when s.isEmpty() ->
@@ -131,9 +131,9 @@ case String s -> ...
 ---
 
 
-### 15. switch에서 yield와 return
+### 3. switch에서 yield와 return
 
-#### yield
+#### 3-1. yield
 
 ```java
 String result = switch (num) {
@@ -155,7 +155,7 @@ result = "ONE"
 
 한다.
 
-#### return
+#### 3-2. return
 
 ```java
 return "ONE";
@@ -175,7 +175,7 @@ return → 메서드 자체 종료
 
 ## 자바 상속과 다형성 핵심 정리
 
-### 8. switch 타입 패턴 매칭
+### 4. switch 타입 패턴 매칭
 
 ```java
 switch (animal) {

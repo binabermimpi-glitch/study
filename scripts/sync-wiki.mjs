@@ -207,12 +207,9 @@ const javaCurriculumGroups = [
     "text": "5단계 — 클래스와 객체",
     "titles": [
       "클래스와 접근 제한자",
-      "객체 생성과 초기화 순서",
-      "생성자와 생성자 오버로딩",
-      "this 참조",
+      "객체 생성·생성자·this",
       "static과 인스턴스 멤버",
-      "캡슐화와 Getter Setter",
-      "가변 객체와 불변 객체",
+      "캡슐화와 객체 상태 변경",
       "Object 클래스",
       "JVM 메모리와 가비지 컬렉션",
       "DTO와 record"

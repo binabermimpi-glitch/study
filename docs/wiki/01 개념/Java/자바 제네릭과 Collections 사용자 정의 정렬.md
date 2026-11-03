@@ -22,7 +22,7 @@ updated: 2026-10-11
 
 > 제네릭은 클래스, 인터페이스, 메서드가 다룰 타입을 매개변수로 지정하여 컴파일 단계에서 타입을 검사하는 기능이다.
 
-### 1-1. 제네릭이 필요한 이유
+### 1. 제네릭이 필요한 이유
 
 제네릭을 사용하지 않으면 서로 다른 타입의 객체를 하나의 컬렉션에 저장할 수 있다.
 
@@ -44,7 +44,7 @@ String name = (String) list.get(1);
 
 인덱스 1에 저장된 객체는 Integer이므로 ClassCastException이 발생한다.
 
-### 1-2. 제네릭 사용
+### 2. 제네릭 사용
 
 ```java
 List<String> names = new ArrayList<>();
@@ -63,7 +63,7 @@ String name = names.get(0);
 
 명시적인 다운캐스팅도 필요하지 않다.
 
-### 1-3. 기본형과 래퍼 클래스
+### 3. 기본형과 래퍼 클래스
 
 제네릭 타입 인수에는 기본형을 직접 사용할 수 없다.
 
@@ -90,7 +90,7 @@ List<Integer> numbers = new ArrayList<>();
 | byte | Byte |
 | short | Short |
 
-### 1-4. 오토박싱과 언박싱
+### 4. 오토박싱과 언박싱
 
 ```java
 List<Integer> numbers = new ArrayList<>();
@@ -126,7 +126,7 @@ null을 언박싱하려고 하면 NullPointerException이 발생한다.
 
 ## 2. 제네릭 클래스와 타입 매개변수
 
-### 2-1. 제네릭 클래스
+### 5. 제네릭 클래스
 
 ```java
 class Box<T> {
@@ -172,7 +172,7 @@ Box<Integer> → T를 Integer로 사용
 
 제네릭 클래스 하나를 여러 타입에 재사용할 수 있다.
 
-### 2-2. 제네릭 타입 매개변수 이름
+### 6. 제네릭 타입 매개변수 이름
 
 자주 사용하는 이름:
 
@@ -201,7 +201,7 @@ Comparator<T>
 
 > 타입 매개변수에 상한을 지정하면 특정 클래스나 인터페이스 계층에 속한 타입만 허용할 수 있다.
 
-### 3-1. extends를 사용하는 이유
+### 7. extends를 사용하는 이유
 
 ```java
 class Animal {
@@ -248,7 +248,7 @@ House<String> house = new House<>();
 
 String은 Animal의 하위 타입이 아니기 때문이다.
 
-### 3-2. extends와 implements
+### 8. extends와 implements
 
 제네릭 타입 경계에서는 클래스 상속과 인터페이스 구현 모두 extends를 사용한다.
 
@@ -261,7 +261,7 @@ class Box<T extends Comparable<T>> {
 
 Comparable은 인터페이스지만 제네릭 경계에서는 extends를 사용한다.
 
-### 3-3. 여러 타입 경계
+### 9. 여러 타입 경계
 
 ```java
 class Box<T extends Number & Comparable<T>> {
@@ -324,7 +324,7 @@ static 메서드는 클래스에 선언된 타입 매개변수 T를 그대로 �
 
 > 와일드카드는 정확한 타입을 특정하지 않고 일정한 타입 범위를 허용하는 문법이다.
 
-### 5-1. `List<Object>`와 `List<String>`
+### 10. `List<Object>`와 `List<String>`
 
 다음 코드는 컴파일 오류가 발생한다.
 
@@ -338,7 +338,7 @@ String은 Object의 하위 타입이지만, `List<String>`이 `List<Object>`의 
 
 이를 제네릭의 불공변성이라고 한다.
 
-### 5-2. ? extends T
+### 11. ? extends T
 
 ```java
 public static void printNumbers(
@@ -363,7 +363,7 @@ Number의 하위 타입 요소를 가진 리스트를 전달할 수 있다.
 
 정확한 실제 요소 타입을 알 수 없기 때문이다.
 
-### 5-3. ? super T
+### 12. ? super T
 
 ```java
 public static void addNumbers(
@@ -378,7 +378,7 @@ Integer 또는 Integer의 상위 타입을 요소 타입으로 가지는 리스�
 
 Integer 값을 추가하는 것은 안전하다.
 
-### 5-4. PECS 원칙
+### 13. PECS 원칙
 
 ```text
 Producer Extends
@@ -405,7 +405,7 @@ Collection과 Collections는 서로 다르다.
 | Collection | 컬렉션의 공통 인터페이스 |
 | Collections | 컬렉션 처리 유틸리티 클래스 |
 
-### 6-1. 주요 메서드
+### 14. 주요 메서드
 
 | 메서드 | 기능 |
 |---|---|
@@ -419,7 +419,7 @@ Collection과 Collections는 서로 다르다.
 | swap() | 두 요소 위치 교환 |
 | fill() | 리스트의 요소를 지정한 값으로 교체 |
 
-### 6-2. 기본 사용 예제
+### 15. 기본 사용 예제
 
 ```java
 List<Integer> values =
@@ -444,7 +444,7 @@ System.out.println(Collections.min(values));
 1
 ```
 
-### 6-3. shuffle()
+### 16. shuffle()
 
 ```java
 Collections.shuffle(values);
@@ -462,7 +462,7 @@ shuffle()은 요소 순서를 무작위로 섞는다.
 [3, 1, 5, 2, 4]
 ```
 
-### 6-4. reverse()와 내림차순 정렬의 차이
+### 17. reverse()와 내림차순 정렬의 차이
 
 reverse()는 현재 순서를 반전시킨다.
 
@@ -503,7 +503,7 @@ reverse()는 정렬 메서드가 아니라 순서 반전 메서드라는 점이 
 
 > Comparable은 객체 자체의 자연 정렬 기준을 제공하고, Comparator는 외부에서 정렬 기준을 정의한다.
 
-### 7-1. Comparable
+### 18. Comparable
 
 Comparable은 다음 메서드를 가진다.
 
@@ -530,7 +530,7 @@ class Student implements Comparable<Student> {
 
 이 클래스의 자연 정렬 기준은 점수 오름차순이다.
 
-### 7-2. Comparator
+### 19. Comparator
 
 Comparator는 다음 추상 메서드를 가진다.
 
@@ -547,7 +547,7 @@ Comparator<Integer> comparator =
 
 내림차순 비교 기준을 정의한 것이다.
 
-### 7-3. 차이 비교
+### 20. 차이 비교
 
 | 구분 | Comparable | Comparator |
 |---|---|---|
@@ -565,7 +565,7 @@ Comparable의 compareTo()도 음수, 0, 양수로 비교 결과를 표현한다.
 
 > sort()는 실제 정렬을 수행하고, Comparator는 비교 기준을 제공하며, compare()는 두 요소의 정렬 우선순위를 반환한다.
 
-### 8-1. 기본 코드
+### 21. 기본 코드
 
 ```java
 List<Integer> numbers =
@@ -585,7 +585,7 @@ System.out.println(numbers);
 [30, 20, 10]
 ```
 
-### 8-2. 실행 과정
+### 22. 실행 과정
 
 첫 번째:
 
@@ -639,7 +639,7 @@ Comparator가 직접 요소를 이동시키는 것은 아니다.
 
 Comparator는 비교 결과를 알려주고, sort()가 이를 이용해 정렬한다.
 
-### 8-3. 메서드의 소속
+### 23. 메서드의 소속
 
 | 메서드 | 소속 |
 |---|---|
@@ -673,7 +673,7 @@ Comparator.compare(a, b)의 결과에서 중요한 것은 부호이다.
 
 정렬 기준상 우선순위가 같다는 뜻이다.
 
-### 9-1. 반드시 -1, 0, 1인가?
+### 24. 반드시 -1, 0, 1인가?
 
 반드시 그렇지는 않다.
 
@@ -706,7 +706,7 @@ Comparator<Integer> comp =
     (a, b) -> Integer.compare(a, b);
 ```
 
-### 10-1. a=10, b=30
+### 25. a=10, b=30
 
 ```java
 Integer.compare(10, 30);
@@ -731,7 +731,7 @@ a 우선
 10 → 30
 ```
 
-### 10-2. a=30, b=10
+### 26. a=30, b=10
 
 ```java
 Integer.compare(30, 10);
@@ -764,7 +764,7 @@ b 우선
 
 > 비교 메서드에 전달하는 인자의 순서를 바꾸면 정렬 우선순위가 반대로 적용된다.
 
-### 11-1. a=10, b=30
+### 27. a=10, b=30
 
 ```java
 Comparator<Integer> comp =
@@ -819,7 +819,7 @@ a = 10이 뒤
 30 → 10
 ```
 
-### 11-2. a=50, b=20
+### 28. a=50, b=20
 
 ```java
 Integer.compare(b, a);
@@ -850,7 +850,7 @@ a 우선
 50 → 20
 ```
 
-### 11-3. 최종 비교
+### 29. 최종 비교
 
 | a | b | compare(a,b) | compare(b,a) |
 |---|---|---|---|
@@ -923,7 +923,7 @@ sort()는 비교 결과를 이용하지만, 양수가 나왔다고 반드시 즉
 
 ## 13. 사용자 정의 객체 정렬
 
-### 13-1. Address 클래스
+### 30. Address 클래스
 
 ```java
 class Address {
@@ -956,7 +956,7 @@ class Address {
 }
 ```
 
-### 13-2. Comparator 구현 클래스
+### 31. Comparator 구현 클래스
 
 ```java
 class AddressComparator implements Comparator<Address> {
@@ -986,7 +986,7 @@ for (Address address : addresses) {
 
 이름 오름차순으로 정렬된다.
 
-### 13-3. compareTo()가 호출되는 이유
+### 32. compareTo()가 호출되는 이유
 
 ```java
 first.getName().compareTo(second.getName())
@@ -1008,7 +1008,7 @@ String은 `Comparable<String>`을 구현하고 있다.
 
 한 번 사용할 비교 기준을 위해 별도의 클래스를 만들 필요는 없다.
 
-### 14-1. 익명 클래스
+### 33. 익명 클래스
 
 ```java
 Collections.sort(addresses, new Comparator<Address>() {
@@ -1024,7 +1024,7 @@ new `Comparator<Address>`() { ... }는 Comparator 인터페이스 자체를 직�
 
 Comparator를 구현하는 이름 없는 클래스를 정의하면서 그 객체를 생성하는 것이다.
 
-### 14-2. 람다식
+### 34. 람다식
 
 Comparator는 함수형 인터페이스이다.
 
@@ -1038,7 +1038,7 @@ addresses.sort(
 
 익명 클래스의 compare() 메서드를 간결하게 표현한 것이다.
 
-### 14-3. 람다식과 실제 실행 시점
+### 35. 람다식과 실제 실행 시점
 
 ```java
 Comparator<Address> comp =
@@ -1075,7 +1075,7 @@ Address::getName은 메서드 참조이다.
 address -> address.getName()
 ```
 
-### 15-1. 내림차순
+### 36. 내림차순
 
 ```java
 addresses.sort(
@@ -1085,7 +1085,7 @@ addresses.sort(
 
 reversed()는 비교 기준을 반대로 만든다.
 
-### 15-2. 주소 기준 정렬
+### 37. 주소 기준 정렬
 
 ```java
 addresses.sort(
@@ -1093,7 +1093,7 @@ addresses.sort(
 );
 ```
 
-### 15-3. 전화번호 기준 정렬
+### 38. 전화번호 기준 정렬
 
 ```java
 addresses.sort(
@@ -1109,7 +1109,7 @@ addresses.sort(
 
 ## 16. 여러 조건으로 정렬하기
 
-### 16-1. 점수 내림차순 + 학번 오름차순
+### 39. 점수 내림차순 + 학번 오름차순
 
 ```java
 class Student {
@@ -1152,7 +1152,7 @@ students.add(new Student(104, 95));
 1. 점수가 높은 학생 먼저
 2. 점수가 같으면 학번이 작은 학생 먼저
 
-### 16-2. 직접 compare() 구현
+### 40. 직접 compare() 구현
 
 ```java
 students.sort((a, b) -> {
@@ -1176,7 +1176,7 @@ students.sort((a, b) -> {
 103 : 90
 ```
 
-### 16-3. 실행 과정
+### 41. 실행 과정
 
 a와 b의 점수를 먼저 비교한다.
 
@@ -1194,7 +1194,7 @@ Integer.compare(a.getStudentNo(), b.getStudentNo())
 
 학번은 오름차순이므로 a, b 순서로 비교한다.
 
-### 16-4. comparingInt()와 thenComparingInt()
+### 42. comparingInt()와 thenComparingInt()
 
 ```java
 students.sort(
@@ -1230,7 +1230,7 @@ reversed()를 어느 위치에 적용하는지 중요하다.
 
 이름, 주소, 전화번호 중 하나를 기준으로 정렬해야 한다고 가정한다.
 
-### 17-1. switch 활용
+### 43. switch 활용
 
 ```java
 class AddressComparator implements Comparator<Address> {
@@ -1291,7 +1291,7 @@ addresses.sort(new AddressComparator(AddressComparator.PHONE));
 
 이 예제에서는 getter가 반환하는 문자열이 null이 아니라고 가정한다.
 
-### 17-2. enum으로 정렬 기준 표현
+### 44. enum으로 정렬 기준 표현
 
 실무에서는 숫자 상수 대신 enum을 사용할 수도 있다.
 
@@ -1320,7 +1320,7 @@ List<String> names =
 
 null을 명시적으로 처리하려면 다음 기능을 사용할 수 있다.
 
-### 18-1. nullsFirst()
+### 45. nullsFirst()
 
 ```java
 names.sort(
@@ -1334,7 +1334,7 @@ names.sort(
 [null, Kim, Lee]
 ```
 
-### 18-2. nullsLast()
+### 46. nullsLast()
 
 ```java
 names.sort(
@@ -1392,7 +1392,7 @@ Comparator는 일관된 비교 규칙을 제공해야 한다.
 
 이 규칙을 위반하면 정렬 결과가 일관되지 않거나, 일부 정렬 구현에서 IllegalArgumentException이 발생할 수 있다.
 
-### 20-1. 뺄셈으로 비교할 때의 문제
+### 47. 뺄셈으로 비교할 때의 문제
 
 다음 코드는 주의해야 한다.
 
@@ -1420,7 +1420,7 @@ Comparator.naturalOrder()
 Comparator.reverseOrder()
 ```
 
-### 20-2. 정렬 기준이 같다는 의미
+### 48. 정렬 기준이 같다는 의미
 
 ```java
 compare(a, b) == 0
@@ -1476,7 +1476,7 @@ if (names instanceof List<String>) {
 
 다만 일부 타입 사용 정보는 클래스 파일의 제네릭 서명 등에 남아 리플렉션으로 조회할 수 있다.
 
-### 21-1. new T()가 불가능한 이유
+### 49. new T()가 불가능한 이유
 
 ```java
 class Box<T> {
@@ -1495,7 +1495,7 @@ T는 컴파일 과정에서 타입 소거가 적용되므로 직접 생성할 �
 
 ## 22. Collections와 Comparator 실무 활용
 
-### 22-1. 게시글 최신순 정렬
+### 50. 게시글 최신순 정렬
 
 ```java
 posts.sort(
@@ -1505,7 +1505,7 @@ posts.sort(
 
 작성 시각이 최신인 게시글이 먼저 오도록 정렬한다.
 
-### 22-2. 댓글 좋아요순 정렬
+### 51. 댓글 좋아요순 정렬
 
 ```java
 comments.sort(
@@ -1515,7 +1515,7 @@ comments.sort(
 
 좋아요 개수가 많은 댓글부터 정렬한다.
 
-### 22-3. 회원 이름순 정렬
+### 52. 회원 이름순 정렬
 
 ```java
 members.sort(
@@ -1525,7 +1525,7 @@ members.sort(
 
 회원 이름을 기준으로 정렬한다.
 
-### 22-4. 다중 조건 정렬
+### 53. 다중 조건 정렬
 
 ```java
 posts.sort(
@@ -1553,7 +1553,7 @@ posts.sort(
 
 ## 23. 복습 문제
 
-### 문제 1. 오름차순 정렬
+### 54. 문제 1. 오름차순 정렬
 
 ```java
 List<Integer> numbers =
@@ -1572,7 +1572,7 @@ System.out.println(numbers);
 [10, 20, 30, 40]
 ```
 
-### 문제 2. 내림차순 정렬
+### 55. 문제 2. 내림차순 정렬
 
 ```java
 List<Integer> numbers =
@@ -1591,7 +1591,7 @@ System.out.println(numbers);
 [40, 30, 20, 10]
 ```
 
-### 문제 3. 비교 결과 계산
+### 56. 문제 3. 비교 결과 계산
 
 ```java
 Comparator<Integer> comp =
@@ -1645,7 +1645,7 @@ Integer.compare(40, 40)
 → 0
 ```
 
-### 문제 4. Comparator 실행 시점
+### 57. 문제 4. Comparator 실행 시점
 
 ```java
 Comparator<Integer> comp = (a, b) -> {
@@ -1680,7 +1680,7 @@ Comparator를 정의하는 시점에는 람다식 본문이 실행되지 않는�
 
 sort()가 정렬 과정에서 compare()를 호출할 때 비로소 "비교 실행"이 출력된다.
 
-### 문제 5. 점수와 학번 정렬
+### 58. 문제 5. 점수와 학번 정렬
 
 정렬 기준:
 
@@ -1701,7 +1701,7 @@ students.sort(
 
 ## 24. 앞으로 연결해서 공부할 내용
 
-### 제네릭
+### 59. 제네릭
 
 - 제네릭 클래스와 인터페이스
 - 제네릭 메서드
@@ -1711,7 +1711,7 @@ students.sort(
 - 타입 소거
 - 제네릭과 상속의 관계
 
-### Collections와 정렬
+### 60. Collections와 정렬
 
 - Comparable과 Comparator
 - compareTo()와 compare()
@@ -1723,7 +1723,7 @@ students.sort(
 - 안정 정렬
 - 정렬 알고리즘의 시간 복잡도
 
-### Stream API 연결
+### 61. Stream API 연결
 
 - stream().sorted()
 - map()
@@ -1733,7 +1733,7 @@ students.sort(
 - Collectors.groupingBy()
 - Comparator와 Stream 정렬 연결
 
-### 백엔드 개발 연결
+### 62. 백엔드 개발 연결
 
 - 데이터베이스 조회 결과를 List로 관리
 - DTO 객체의 사용자 정의 정렬

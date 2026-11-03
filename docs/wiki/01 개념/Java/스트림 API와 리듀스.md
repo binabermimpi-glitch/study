@@ -18,7 +18,7 @@ updated: 2026-10-10
 
 ## 자바 스트림과 IO 핵심
 
-### 자바 스트림과 IO 핵심
+### 1. 자바 스트림과 IO 핵심
 
 
 ### 2. 기본형 스트림과 리듀스
@@ -29,7 +29,7 @@ updated: 2026-10-10
 
 객체 스트림을 사용할 때 발생할 수 있는 불필요한 박싱과 언박싱을 줄일 수 있으며, 합계, 평균, 최솟값, 최댓값 같은 수치 연산을 간결하게 제공합니다.
 
-#### 스트림 종류
+#### 2-1. 스트림 종류
 
 일반 객체와 기타 타입은 다음과 같이 처리합니다.
 
@@ -96,7 +96,7 @@ reduce()
 collect()
 ```
 
-#### min()과 max()
+#### 2-2. min()과 max()
 
 `min()`과 `max()`는 모든 요소를 한 번에 비교하는 것이 아닙니다.
 
@@ -139,7 +139,7 @@ OptionalInt
 
 `orElseThrow()`는 값이 존재하면 내부 값을 꺼내 반환하고, 값이 없으면 예외를 발생시킵니다.
 
-#### reduce()
+#### 2-3. reduce()
 
 `reduce()`는 여러 개의 요소를 **하나의 결과로 줄이는 최종 연산**입니다.
 
@@ -213,7 +213,7 @@ int result = IntStream.of(7, 3, 9, 1, 5)
 | 누적 함수 | 현재 누적값과 다음 요소를 결합합니다. | `Integer::sum` |
 | 컴바이너 | 병렬 처리된 부분 결과를 최종 결합합니다. | `Integer::sum` |
 
-#### 항등값
+#### 3-1. 항등값
 
 항등값은 연산 결과를 바꾸지 않는 값입니다.
 
@@ -233,7 +233,7 @@ int result = IntStream.of(7, 3, 9, 1, 5)
 
 따라서 곱셈의 항등값은 `1`입니다.
 
-#### 누적 함수
+#### 3-2. 누적 함수
 
 누적 함수는 현재까지 계산한 결과와 다음 요소를 결합합니다.
 
@@ -250,7 +250,7 @@ int result = IntStream.of(7, 3, 9, 1, 5)
 6 + 4 = 10
 ```
 
-#### 컴바이너
+#### 3-3. 컴바이너
 
 컴바이너는 병렬 처리에서 만들어진 **부분 결과끼리 결합**합니다.
 
@@ -345,7 +345,7 @@ Set<String> departments = students.stream()
 
 `List`는 순서와 중복을 유지할 수 있고, `Set`은 중복 값을 허용하지 않습니다.
 
-#### 주요 Collector
+#### 4-1. 주요 Collector
 
 | Collector | 수집 결과 | 활용 목적 |
 |---|---|---|
@@ -354,7 +354,7 @@ Set<String> departments = students.stream()
 | `groupingBy()` | 그룹별 `Map` | 특정 기준으로 객체를 묶습니다. |
 | `partitioningBy()` | `Map<Boolean, ...>` | 조건에 따라 `true`, `false` 두 그룹으로 나눕니다. |
 
-#### groupingBy()
+#### 4-2. groupingBy()
 
 `groupingBy()`는 특정 기준에 따라 데이터를 그룹으로 묶습니다.
 
@@ -390,7 +390,7 @@ Map<String, Double> averageByCity = students.stream()
 Map<String, Double>
 ```
 
-#### partitioningBy()
+#### 4-3. partitioningBy()
 
 `partitioningBy()`는 `Predicate`의 결과에 따라 데이터를 두 그룹으로 나눕니다.
 
@@ -403,7 +403,7 @@ false → 80점 미만 학생
 
 따라서 `groupingBy()`가 여러 종류의 그룹으로 나눌 수 있는 것과 달리 `partitioningBy()`는 항상 `true`, `false`를 기준으로 두 그룹으로 나눕니다.
 
-#### flatMap()
+#### 4-4. flatMap()
 
 `flatMap()`은 중첩된 구조를 하나의 스트림으로 평탄화합니다.
 
@@ -428,13 +428,13 @@ false → 80점 미만 학생
 
 으로 만드는 역할을 합니다.
 
-#### mapMulti()
+#### 4-5. mapMulti()
 
 `mapMulti()`는 하나의 요소를 처리하면서 조건에 따라 0개, 1개 또는 여러 개의 결과를 다음 단계로 전달할 수 있습니다.
 
 따라서 조건부 변환과 필터링을 함께 처리할 때 활용할 수 있습니다.
 
-#### anyMatch(), allMatch(), noneMatch()
+#### 4-6. anyMatch(), allMatch(), noneMatch()
 
 이 메서드들은 조건을 검사하고 `boolean` 결과를 반환하는 최종 연산입니다.
 

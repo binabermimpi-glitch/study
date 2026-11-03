@@ -20,7 +20,7 @@ updated: 2026-10-10
 
 ## Java 객체 생성자 캡슐화 복습
 
-### 5. instanceof
+### 1. instanceof
 
 `instanceof`는 참조 변수가 가리키는 실제 객체가 특정 타입으로 취급될 수 있는지 확인하며 결과는 `boolean`이다.
 
@@ -41,7 +41,7 @@ System.out.println(d instanceof Animal); // true
 
 ## Java 배열 반복문 패턴 매칭 복습
 
-### 10. instanceof
+### 2. instanceof
 
 `instanceof`는:
 
@@ -85,7 +85,7 @@ obj instanceof Integer
 false
 ```
 
-#### instanceof의 결과
+#### 2-1. instanceof의 결과
 
 항상:
 
@@ -106,7 +106,7 @@ if (obj instanceof String) {
 ---
 
 
-### 12. 패턴 매칭 instanceof
+### 3. 패턴 매칭 instanceof
 
 예전 방식:
 
@@ -142,7 +142,7 @@ obj instanceof String str
 
 ## 자바 상속과 다형성 핵심 정리
 
-### 5. 다운캐스팅과 instanceof
+### 4. 다운캐스팅과 instanceof
 
 ```java
 Parent parent = new Child();

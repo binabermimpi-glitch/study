@@ -20,7 +20,7 @@ updated: 2026-10-10
 
 ## 자바 참조와 자료형 기초
 
-### 문자열과 참조 자료형
+### 1. 문자열과 참조 자료형
 
 > String은 참조 타입이지만 문자열 리터럴을 사용하여 간편하게 객체를 생성하고 사용할 수 있습니다.
 
@@ -53,7 +53,7 @@ System.out.println(text);
 
 ## Java 배열 반복문 패턴 매칭 복습
 
-### 8. 배열 length와 String length()
+### 2. 배열 length와 String length()
 
 배열:
 
@@ -80,7 +80,7 @@ String → length()
 
 왜?
 
-#### 배열의 length
+#### 2-1. 배열의 length
 
 배열 객체가 가지고 있는 **특별한 길이 값**이다.
 
@@ -92,7 +92,7 @@ nums.length
 
 그래서 `()`가 없다.
 
-#### String의 length()
+#### 2-2. String의 length()
 
 String 클래스에 정의되어 있는 **메서드**이다.
 
@@ -117,14 +117,14 @@ text.toLowerCase()
 ---
 
 
-### 9. isEmpty()와 isBlank()
+### 3. isEmpty()와 isBlank()
 
 ```java
 String a = "";
 String b = " ";
 ```
 
-#### isEmpty()
+#### 3-1. isEmpty()
 
 문자열 길이가 0인가?
 
@@ -135,7 +135,7 @@ b.isEmpty();   // false
 
 `" "`에는 공백 문자 1개가 있기 때문이다.
 
-#### isBlank()
+#### 3-2. isBlank()
 
 내용이 없거나 공백뿐인가?
 
@@ -157,7 +157,7 @@ b.isBlank();   // true
 
 ## 자바 상속과 객체 설계
 
-### 문자열 풀과 비교 연산
+### 4. 문자열 풀과 비교 연산
 
 > 문자열 리터럴은 String Pool에서 공유될 수 있으며, 참조형에서 `==`는 같은 객체를 참조하는지 비교하고 `equals()`는 객체의 논리적 내용이 같은지를 비교합니다.
 

@@ -29,7 +29,7 @@ for (int num : nums) {
 }
 ```
 
-#### 읽는 방법
+#### 1-1. 읽는 방법
 
 ```java
 for (int num : nums)
@@ -47,7 +47,7 @@ for (int num : nums)
 5회차 : num = 55
 ```
 
-#### 각 부분의 의미
+#### 1-2. 각 부분의 의미
 
 ```text
 int   → 배열 요소의 자료형
@@ -55,7 +55,7 @@ num   → 하나씩 받아오는 변수
 nums  → 반복할 배열
 ```
 
-#### 홀수만 출력
+#### 1-3. 홀수만 출력
 
 ```java
 for (int num : nums) {
@@ -77,7 +77,7 @@ for (int num : nums) {
 
 ### 2. 일반 for문 vs 향상된 for문
 
-#### 값만 읽고 싶을 때
+#### 2-1. 값만 읽고 싶을 때
 
 ```java
 for (int num : nums) {
@@ -85,7 +85,7 @@ for (int num : nums) {
 }
 ```
 
-#### 인덱스가 필요할 때
+#### 2-2. 인덱스가 필요할 때
 
 ```java
 for (int i = 0; i < nums.length; i++) {
@@ -93,7 +93,7 @@ for (int i = 0; i < nums.length; i++) {
 }
 ```
 
-#### 배열 값을 직접 수정할 때도 일반 for
+#### 2-3. 배열 값을 직접 수정할 때도 일반 for
 
 ```java
 for (int i = 0; i < nums.length; i++) {
@@ -118,7 +118,7 @@ for (int num : nums) {
 
 ### 3. break / continue / return 차이
 
-#### continue
+#### 3-1. continue
 
 ```java
 continue;
@@ -126,7 +126,7 @@ continue;
 
 → **이번 반복만 건너뛰고 다음 반복으로 이동**
 
-#### break
+#### 3-2. break
 
 ```java
 break;
@@ -134,7 +134,7 @@ break;
 
 → **현재 반복문 또는 switch 종료**
 
-#### return
+#### 3-3. return
 
 ```java
 return;
@@ -200,7 +200,7 @@ while (i < 5) {
 
 ## 자바 배열과 객체지향 핵심
 
-### 배열 순회와 유틸리티
+### 5. 배열 순회와 유틸리티
 
 > 일반 `for`문은 인덱스 제어가 필요한 순회에 적합하고, 향상된 `for-each`문은 모든 요소를 순서대로 읽는 작업에 적합합니다.
 

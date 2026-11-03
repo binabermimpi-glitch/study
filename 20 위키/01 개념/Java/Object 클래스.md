@@ -20,7 +20,7 @@ updated: 2026-10-10
 
 ## Java 객체 생성자 캡슐화 복습
 
-### 7. identityHashCode와 객체 주소
+### 1. identityHashCode와 객체 주소
 
 ```java
 System.out.println(System.identityHashCode(hong));
@@ -40,7 +40,7 @@ System.out.println(h1 == h2); // true
 
 ## 자바 메소드와 객체 생성
 
-### Object와 객체 생성
+### 2. Object와 객체 생성
 
 > 자바의 모든 클래스는 명시하지 않아도 `Object` 클래스를 최상위 상위 클래스로 상속하며, 객체 생성은 힙 영역에 인스턴스를 만들고 참조 변수에 주소를 저장하는 과정입니다.
 
@@ -76,7 +76,7 @@ System.out.println(user.toString());
 
 ## 자바 상속과 다형성 핵심 정리
 
-### 6. Object의 equals(), hashCode(), toString()
+### 3. Object의 equals(), hashCode(), toString()
 
 모든 클래스는 최상위 클래스인 Object를 상속하므로 `equals()`, `hashCode()`, `toString()`, `getClass()` 등을 사용할 수 있다.
 

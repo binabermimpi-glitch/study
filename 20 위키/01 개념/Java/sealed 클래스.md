@@ -19,7 +19,7 @@ updated: 2026-10-10
 
 ## 자바 상속과 객체 설계
 
-### 상속 구조와 클래스 제어
+### 1. 상속 구조와 클래스 제어
 
 > 클래스 상속은 하나의 부모 클래스만 직접 상속할 수 있으며, 인터페이스는 여러 개를 구현할 수 있습니다. 또한 `abstract`, `final`, `sealed` 등의 키워드를 사용하여 상속 구조를 제어할 수 있습니다.
 
@@ -115,7 +115,7 @@ non-sealed
 
 ## 자바 상속과 다형성 핵심 정리
 
-### 9. sealed
+### 2. sealed
 
 ```java
 sealed interface Animal permits Dog, Cat {

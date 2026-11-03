@@ -19,7 +19,7 @@ updated: 2026-10-10
 
 ## 자바 메소드와 객체 생성
 
-### DTO와 record 타입
+### 1. DTO와 record 타입
 
 > DTO는 계층 간 데이터 전달을 위한 객체이며, `record`는 불변 데이터 객체를 간결하게 정의할 수 있는 자바 문법입니다.
 
@@ -63,7 +63,7 @@ DTO와 VO는 현업에서 혼용되는 경우도 있지만, 일반적으로 DTO�
 
 ## 자바 상속과 다형성 핵심 정리
 
-### 10. record
+### 2. record
 
 ```java
 record AnimalInfo(String name, int age) {

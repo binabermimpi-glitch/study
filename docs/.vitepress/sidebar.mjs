@@ -196,28 +196,16 @@ export default {
                       "link": "/wiki/01 개념/Java/클래스와 접근 제한자"
                     },
                     {
-                      "text": "객체 생성과 초기화 순서",
-                      "link": "/wiki/01 개념/Java/객체 생성과 초기화 순서"
-                    },
-                    {
-                      "text": "생성자와 생성자 오버로딩",
-                      "link": "/wiki/01 개념/Java/생성자와 생성자 오버로딩"
-                    },
-                    {
-                      "text": "this 참조",
-                      "link": "/wiki/01 개념/Java/this 참조"
+                      "text": "객체 생성·생성자·this",
+                      "link": "/wiki/01 개념/Java/객체 생성·생성자·this"
                     },
                     {
                       "text": "static과 인스턴스 멤버",
                       "link": "/wiki/01 개념/Java/static과 인스턴스 멤버"
                     },
                     {
-                      "text": "캡슐화와 Getter Setter",
-                      "link": "/wiki/01 개념/Java/캡슐화와 Getter Setter"
-                    },
-                    {
-                      "text": "가변 객체와 불변 객체",
-                      "link": "/wiki/01 개념/Java/가변 객체와 불변 객체"
+                      "text": "캡슐화와 객체 상태 변경",
+                      "link": "/wiki/01 개념/Java/캡슐화와 객체 상태 변경"
                     },
                     {
                       "text": "Object 클래스",
