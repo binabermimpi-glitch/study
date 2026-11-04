@@ -71,6 +71,25 @@ export default {
                 {
                   "text": "2장. MySQL 조인, 서브쿼리와 SQL 고급 기능",
                   "link": "/wiki/01 개념/Database/2장. MySQL 조인, 서브쿼리와 SQL 고급 기능"
+                },
+                {
+                  "text": "데이터베이스 설계",
+                  "link": "/wiki/01 개념/Database/데이터베이스 설계/",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "text": "part1",
+                      "link": "/wiki/01 개념/Database/데이터베이스 설계/part1"
+                    },
+                    {
+                      "text": "part2",
+                      "link": "/wiki/01 개념/Database/데이터베이스 설계/part2"
+                    },
+                    {
+                      "text": "part3",
+                      "link": "/wiki/01 개념/Database/데이터베이스 설계/part3"
+                    }
+                  ]
                 }
               ]
             },
@@ -766,6 +785,10 @@ export default {
               "link": "/wiki/03 출처 노트/2026-10-19 다시볼이론 3"
             },
             {
+              "text": "데이터베이스 설계 심화 학습 출처 노트",
+              "link": "/wiki/03 출처 노트/2026-11-04 데이터베이스 설계 심화 학습 PIECE 프로젝트"
+            },
+            {
               "text": "메서드 작성 1~4 오답과 교정",
               "link": "/wiki/03 출처 노트/2026-09-13 메서드 작성 1-4 오답과 교정"
             },
@@ -938,6 +961,10 @@ export default {
             {
               "text": "2장. MySQL 조인, 서브쿼리와 SQL 고급 기능",
               "link": "/sources/데이터베이스/2026-10-13 2장. MySQL 조인, 서브쿼리와 SQL 고급 기능"
+            },
+            {
+              "text": "데이터베이스 설계 심화 학습 — PIECE 프로젝트",
+              "link": "/sources/데이터베이스/2026-11-04 데이터베이스 설계 심화 학습 PIECE 프로젝트"
             }
           ]
         },
