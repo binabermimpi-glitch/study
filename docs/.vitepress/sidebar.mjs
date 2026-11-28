@@ -367,6 +367,10 @@ export default {
                     {
                       "text": "2편 의존성 주입과 빈 설정",
                       "link": "/wiki/01 개념/Spring/스프링 코어/02-spring-core-di-and-configuration"
+                    },
+                    {
+                      "text": "3편 빈 스코프, 생명주기와 스프링 활용",
+                      "link": "/wiki/01 개념/Spring/스프링 코어/03-spring-core-bean-lifecycle"
                     }
                   ]
                 }
@@ -791,6 +795,10 @@ export default {
             {
               "text": "2편 의존성 주입과 빈 설정 출처 노트",
               "link": "/wiki/03 출처 노트/2026-11-29 2편 의존성 주입과 빈 설정"
+            },
+            {
+              "text": "3편 빈 스코프, 생명주기와 스프링 활용 출처 노트",
+              "link": "/wiki/03 출처 노트/2026-11-29 3편 빈 스코프, 생명주기와 스프링 활용"
             },
             {
               "text": "다시볼 이론 1 출처 노트",
@@ -1246,6 +1254,10 @@ export default {
             {
               "text": "2편 의존성 주입과 빈 설정",
               "link": "/sources/Spring/2026-11-29 2편 의존성 주입과 빈 설정"
+            },
+            {
+              "text": "3편 빈 스코프, 생명주기와 스프링 활용",
+              "link": "/sources/Spring/2026-11-29 3편 빈 스코프, 생명주기와 스프링 활용"
             }
           ]
         }
