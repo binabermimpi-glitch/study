@@ -363,6 +363,10 @@ export default {
                     {
                       "text": "1편 Spring Framework와 IoC 컨테이너",
                       "link": "/wiki/01 개념/Spring/스프링 코어/01-spring-core-ioc"
+                    },
+                    {
+                      "text": "2편 의존성 주입과 빈 설정",
+                      "link": "/wiki/01 개념/Spring/스프링 코어/02-spring-core-di-and-configuration"
                     }
                   ]
                 }
@@ -783,6 +787,10 @@ export default {
             {
               "text": "2장. MySQL 조인, 서브쿼리와 SQL 고급 기능 출처 노트",
               "link": "/wiki/03 출처 노트/2026-10-13 2장. MySQL 조인, 서브쿼리와 SQL 고급 기능"
+            },
+            {
+              "text": "2편 의존성 주입과 빈 설정 출처 노트",
+              "link": "/wiki/03 출처 노트/2026-11-29 2편 의존성 주입과 빈 설정"
             },
             {
               "text": "다시볼 이론 1 출처 노트",
@@ -1234,6 +1242,10 @@ export default {
             {
               "text": "1편 Spring Framework와 IoC 컨테이너",
               "link": "/sources/Spring/2026-11-28 1편 Spring Framework와 IoC 컨테이너"
+            },
+            {
+              "text": "2편 의존성 주입과 빈 설정",
+              "link": "/sources/Spring/2026-11-29 2편 의존성 주입과 빈 설정"
             }
           ]
         }

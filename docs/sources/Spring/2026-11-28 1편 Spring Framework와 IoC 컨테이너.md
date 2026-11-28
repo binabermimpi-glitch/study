@@ -129,4 +129,4 @@ public Question findById(long id) {
 - [Spring API RowMapper](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/core/RowMapper.html)
 - [Java 17 API ResultSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html)
 
-다음 편 · `DI와 빈 설정`
+다음 편 · [DI와 빈 설정](</wiki/01%20%EA%B0%9C%EB%85%90/Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%BD%94%EC%96%B4/02-spring-core-di-and-configuration>)
