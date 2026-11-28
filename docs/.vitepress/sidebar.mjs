@@ -354,7 +354,19 @@ export default {
               "text": "Spring",
               "link": "/wiki/01 개념/Spring/",
               "collapsed": true,
-              "items": []
+              "items": [
+                {
+                  "text": "스프링 코어",
+                  "link": "/wiki/01 개념/Spring/스프링 코어/",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "text": "1편 Spring Framework와 IoC 컨테이너",
+                      "link": "/wiki/01 개념/Spring/스프링 코어/01-spring-core-ioc"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "text": "Tools",
@@ -599,6 +611,10 @@ export default {
             {
               "text": "1장. MySQL 기초와 관계형 데이터베이스 설계 출처 노트",
               "link": "/wiki/03 출처 노트/2026-10-11 1장. MySQL 기초와 관계형 데이터베이스 설계"
+            },
+            {
+              "text": "1편 Spring Framework와 IoC 컨테이너 출처 노트",
+              "link": "/wiki/03 출처 노트/2026-11-28 1편 Spring Framework와 IoC 컨테이너"
             },
             {
               "text": "2020년 4회 정보처리기사 실기 정리",
@@ -1208,6 +1224,16 @@ export default {
             {
               "text": "1~4(3) 오답 + 교정 정리",
               "link": "/sources/코드 작성 연습/2026-09-13 배열과 타입 패턴 매칭 1-4 오답과 교정"
+            }
+          ]
+        },
+        {
+          "text": "Spring",
+          "collapsed": false,
+          "items": [
+            {
+              "text": "1편 Spring Framework와 IoC 컨테이너",
+              "link": "/sources/Spring/2026-11-28 1편 Spring Framework와 IoC 컨테이너"
             }
           ]
         }
