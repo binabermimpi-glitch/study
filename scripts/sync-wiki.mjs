@@ -269,7 +269,15 @@ function sidebarItemsFor(section) {
         return path.posix.dirname(relative) === (relativeDirectory || '.')
           && path.posix.basename(relative) !== 'index.md'
       })
-      .sort((a, b) => titleForRecord(a).localeCompare(titleForRecord(b), 'ko'))
+      .sort((a, b) => {
+        if (section.destination === 'wiki' && relativeDirectory === '03 출처 노트') {
+          const dateA = path.posix.basename(a.sourceRelative).match(/^\d{4}-\d{2}-\d{2}/)?.[0] || ''
+          const dateB = path.posix.basename(b.sourceRelative).match(/^\d{4}-\d{2}-\d{2}/)?.[0] || ''
+          const dateOrder = dateB.localeCompare(dateA)
+          if (dateOrder) return dateOrder
+        }
+        return titleForRecord(a).localeCompare(titleForRecord(b), 'ko')
+      })
 
     const directFiles = directRecords
       .map(record => ({ text: titleForRecord(record), link: record.routePath }))
@@ -365,7 +373,7 @@ function sidebarItemsFor(section) {
       return {
         text: cleanLabel(directory),
         ...(indexRecord ? { link: indexRecord.routePath } : {}),
-        collapsed: relativeDirectory !== '',
+        collapsed: childRelative === '03 출처 노트' || relativeDirectory !== '',
         items: makeTree(childRelative)
       }
     }).filter(item => item.items.length > 0 || item.link)
