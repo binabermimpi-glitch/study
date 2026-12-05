@@ -9,9 +9,6 @@ hero:
     - theme: brand
       text: Wiki 시작하기
       link: /wiki/
-    - theme: alt
-      text: 자격증 공부
-      link: /wiki/04 자격증/
 
 features:
   - title: Java 백엔드
