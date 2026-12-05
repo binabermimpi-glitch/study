@@ -1,4 +1,10 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
+import RecentUpdates from './RecentUpdates.vue'
 
-export default DefaultTheme
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('RecentUpdates', RecentUpdates)
+  }
+}

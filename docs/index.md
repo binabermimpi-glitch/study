@@ -19,3 +19,4 @@ features:
     details: 처음 작성한 코드, 막힌 과정, 정답과 재풀이 기록을 함께 보존합니다.
 ---
 
+<RecentUpdates home />

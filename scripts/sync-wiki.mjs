@@ -161,6 +161,31 @@ function titleForRecord(record) {
   return heading || cleanLabel(path.posix.basename(record.destinationRelative))
 }
 
+// Navigation pages and source notes should not displace actual study material.
+const recentUpdates = records.flatMap(record => {
+  if (record.section.destination !== 'wiki') return []
+  const relative = record.sourceRelative.slice('20 위키/'.length)
+  if (!/^(01 개념|04 자격증|05 문제 풀이|06 나만의 요약)\//.test(relative)) return []
+  const filename = path.posix.basename(relative, '.md')
+  if (/^(README|index|정보처리기사 기출문제|문제 풀이 현황|자바 스트림과 IO 핵심)$/.test(filename)) return []
+  const content = fs.readFileSync(record.sourceFile, 'utf8')
+  const metadata = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || ''
+  const dates = [...metadata.matchAll(/^(?:created|updated|last_updated|ingested):\s*["']?(\d{4}-\d{2}-\d{2})/gm)]
+    .map(match => match[1])
+  const date = dates.sort().at(-1) || filename.match(/^\d{4}-\d{2}-\d{2}/)?.[0]
+  if (!date) return []
+  let title = titleForRecord(record)
+  if (/^part\d+$/i.test(title)) {
+    const partTitle = content.match(/^# Part \d+\. (.+)$/m)?.[1]?.trim()
+    if (partTitle) title = `${title} — ${partTitle}`
+  }
+  return [{ title, date, link: record.routePath, area: relative.split('/')[1] }]
+}).sort((a, b) => b.date.localeCompare(a.date) || b.link.localeCompare(a.link, 'ko', { numeric: true }))
+  .slice(0, 5)
+
+fs.mkdirSync(path.join(docsDir, '.vitepress'), { recursive: true })
+fs.writeFileSync(path.join(docsDir, '.vitepress/recent-updates.json'), JSON.stringify(recentUpdates, null, 2) + '\n')
+
 const javaCurriculumGroups = [
   {
     "text": "1단계 — 실행 환경과 첫 코드",

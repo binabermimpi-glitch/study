@@ -1,0 +1,32 @@
+[
+  {
+    "title": "3편 빈 스코프, 생명주기와 스프링 활용",
+    "date": "2026-11-29",
+    "link": "/wiki/01 개념/Spring/스프링 코어/03-spring-core-bean-lifecycle",
+    "area": "Spring"
+  },
+  {
+    "title": "2편 의존성 주입과 빈 설정",
+    "date": "2026-11-29",
+    "link": "/wiki/01 개념/Spring/스프링 코어/02-spring-core-di-and-configuration",
+    "area": "Spring"
+  },
+  {
+    "title": "1편 Spring Framework와 IoC 컨테이너",
+    "date": "2026-11-28",
+    "link": "/wiki/01 개념/Spring/스프링 코어/01-spring-core-ioc",
+    "area": "Spring"
+  },
+  {
+    "title": "객체 생성·생성자·this",
+    "date": "2026-11-04",
+    "link": "/wiki/01 개념/Java/객체 생성·생성자·this",
+    "area": "Java"
+  },
+  {
+    "title": "part3 — 순환 참조와 엔터티 분리·통합 설계",
+    "date": "2026-11-04",
+    "link": "/wiki/01 개념/Database/데이터베이스 설계/part3",
+    "area": "Database"
+  }
+]
