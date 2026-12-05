@@ -373,6 +373,32 @@ export default {
                       "link": "/wiki/01 개념/Spring/스프링 코어/03-spring-core-bean-lifecycle"
                     }
                   ]
+                },
+                {
+                  "text": "Spring Data",
+                  "link": "/wiki/01 개념/Spring/Spring Data/",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "text": "Spring Data Web",
+                      "link": "/wiki/01 개념/Spring/Spring Data/Spring Data Web/",
+                      "collapsed": true,
+                      "items": [
+                        {
+                          "text": "1편 데이터 접근: JDBC와 MyBatis",
+                          "link": "/wiki/01 개념/Spring/Spring Data/Spring Data Web/01-데이터-접근-JDBC와-MyBatis"
+                        },
+                        {
+                          "text": "2편 JPA와 Querydsl",
+                          "link": "/wiki/01 개념/Spring/Spring Data/Spring Data Web/02-JPA와-Querydsl"
+                        },
+                        {
+                          "text": "3편 데이터 접근 실습",
+                          "link": "/wiki/01 개념/Spring/Spring Data/Spring Data Web/03-데이터-접근-실습"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -663,6 +689,10 @@ export default {
           "link": "/wiki/03 출처 노트/",
           "collapsed": true,
           "items": [
+            {
+              "text": "Spring Data Web 학습 정리 출처 노트",
+              "link": "/wiki/03 출처 노트/2026-12-06 Spring Data Web 학습 정리"
+            },
             {
               "text": "2편 의존성 주입과 빈 설정 출처 노트",
               "link": "/wiki/03 출처 노트/2026-11-29 2편 의존성 주입과 빈 설정"
@@ -1305,6 +1335,10 @@ export default {
             {
               "text": "3편 빈 스코프, 생명주기와 스프링 활용",
               "link": "/sources/Spring/2026-11-29 3편 빈 스코프, 생명주기와 스프링 활용"
+            },
+            {
+              "text": "Spring Data Web 학습 정리",
+              "link": "/sources/Spring/2026-12-06 Spring Data Web 학습 정리"
             }
           ]
         }

@@ -1,6 +1,6 @@
 ---
 type: index
-last_updated: 2026-10-10
+last_updated: 2026-12-06
 ---
 
 # 개발 공부 위키 인덱스
@@ -12,6 +12,10 @@ last_updated: 2026-10-10
 ## Java 학습 커리큘럼
 
 - [Java](</wiki/01%20%EA%B0%9C%EB%85%90/Java/>) — 원문 기반 1~10단계 학습 순서
+
+## Spring Data
+
+- [Spring Data Web](</wiki/01%20%EA%B0%9C%EB%85%90/Spring/Spring%20Data/Spring%20Data%20Web/>) — 1편 학습 중, 2·3편 준비
 
 ## 기초 배경지식
 
