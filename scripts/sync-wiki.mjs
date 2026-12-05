@@ -282,8 +282,17 @@ function sidebarItemsFor(section) {
         '정보처리기사 어플 공부'
       ]
       const filesByTitle = new Map(directFiles.map(item => [item.text, item]))
+      const examItems = directRecords.flatMap(record => {
+        const filename = path.posix.basename(record.destinationRelative)
+        const match = filename.match(/^(\d{4})년 (\d+)회 정보처리기사 실기\.md$/)
+        return match ? [{ year: Number(match[1]), session: Number(match[2]), record }] : []
+      }).sort((a, b) => a.year - b.year || a.session - b.session)
+        .map(({ year, session, record }) => ({ text: `${year}년 ${session}회`, link: record.routePath }))
       const mainItems = certificationOrder.flatMap(title => {
         const item = filesByTitle.get(title)
+        if (item && title === '정보처리기사 기출문제') {
+          return [{ ...item, collapsed: false, items: examItems }]
+        }
         return item ? [item] : []
       })
       const codeBase = '04 자격증/정보처리기사 코드 문제'
