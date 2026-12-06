@@ -690,6 +690,10 @@ export default {
           "collapsed": true,
           "items": [
             {
+              "text": "Spring Data Web 학습 정리 추가 자료 출처 노트",
+              "link": "/wiki/03 출처 노트/2026-12-07 Spring Data Web 학습 정리"
+            },
+            {
               "text": "Spring Data Web 학습 정리 출처 노트",
               "link": "/wiki/03 출처 노트/2026-12-06 Spring Data Web 학습 정리"
             },
@@ -1339,6 +1343,10 @@ export default {
             {
               "text": "Spring Data Web 학습 정리",
               "link": "/sources/Spring/2026-12-06 Spring Data Web 학습 정리"
+            },
+            {
+              "text": "Spring Data Web 학습 정리",
+              "link": "/sources/Spring/2026-12-07 Spring Data Web 학습 정리"
             }
           ]
         }

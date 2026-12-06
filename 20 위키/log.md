@@ -647,3 +647,8 @@
 
 - 원문 전체를 보존하고 Spring → Spring Data → Spring Data Web에 1편을 등록했다.
 - 1편은 추후 자료를 이어서 반영한다. 2·3편은 제목만 있는 빈 문서로 준비했다.
+
+## 2026-12-07 Spring Data Web 1편 추가 자료 반영
+
+- 기존 본문이 동일함을 비교하고 저장 프로시저·SimpleJdbcCall, JdbcTemplate 의존성 주입, MyBatis 설정·세션·Mapper, XML·애너테이션, Spring 연동·기술 비교의 5개 구역을 전체 반영했다.
+- 새 원문과 출처 노트를 별도로 보존했다. 2·3편은 유지했다.

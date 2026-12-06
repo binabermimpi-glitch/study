@@ -8,8 +8,9 @@ prerequisites: []
 related: []
 sources:
   - "[[20 위키/03 출처 노트/2026-12-06 Spring Data Web 학습 정리]]"
+  - "[[20 위키/03 출처 노트/2026-12-07 Spring Data Web 학습 정리]]"
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 1편 데이터 접근: JDBC와 MyBatis
@@ -306,3 +307,89 @@ public void importScores() {
 
 클래스 기반 프록시는 `private`·`final` 메서드를 가로챌 수 없고 `final` 클래스를 상속할 수 없다. 직접 `new`로 만든 서비스는 Spring이 주입한 프록시를 거치지 않는다. 의존성 필드의 `private final`은 생성자 주입에 사용할 수 있다.
 
+## 저장 프로시저와 SimpleJdbcCall
+
+저장 프로시저는 이름을 붙여 DB에 저장한 작업이다. 다음 코드는 학생 번호와 국어 점수 두 개를 받는 프로시저로 단순화한 예다.
+
+```java
+jdbcTemplate.update("{call proc_insert_score(?, ?)}", 7, 90);
+
+@Bean
+public SimpleJdbcCall insertScoreWithOutCall(JdbcTemplate jdbcTemplate) {
+    return new SimpleJdbcCall(jdbcTemplate)
+        .withProcedureName("proc_insert_score_with_out");
+}
+```
+
+`insertScoreWithOutCall`은 빈 이름이고, `proc_insert_score_with_out`은 DB에 등록된 프로시저 이름이다. 빈을 등록한 뒤 `execute(...)`를 호출하면 프로시저가 실행된다. IN은 DB에 전달하는 값이고, OUT은 프로시저에서 돌려주는 값이다. 예를 들어 저장 후 전체 인원수를 OUT으로 선언했다면 실행 결과 Map에서 그 이름으로 값을 읽을 수 있다. 교재의 SimpleJdbcCall 예제는 빈 등록까지 보여 준다.
+
+## JdbcTemplate 의존성 주입
+
+DAO가 JdbcTemplate을 생성자로 받고, JdbcTemplate은 DataSource를 생성자로 받을 수 있다. Spring이 관리하는 클래스의 생성자가 하나라면 `@Autowired`를 생략할 수 있다. 필드 주입에서는 `@Autowired`가 붙은 필드에 Spring이 값을 넣는다. 생성자 주입은 필요한 객체가 생성자에 드러나며 참조를 `final`로 선언할 수 있다.
+
+```xml
+<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+    <constructor-arg ref="dataSource" />
+</bean>
+```
+
+> [!question] 이 XML에서 DataSource는 어느 생성자에 들어가나요?
+> 이 태그를 담고 있는 빈은 JdbcTemplate이다. 따라서 `new JdbcTemplate(dataSource)`에 해당한다. DAO의 생성자는 이렇게 만들어진 JdbcTemplate을 받는다.
+
+같은 타입의 빈이 여럿이면 `@Qualifier("scoreJdbcTemplate")`로 후보를 좁히고, `@Primary`로 기본 후보를 표시할 수 있다.
+
+## MyBatis 설정, 세션과 Mapper
+
+MyBatis는 개발자가 작성한 SQL에 자바 호출을 연결하고 값 바인딩과 결과 매핑을 맡는다. `mybatis-config.xml`은 DB 접속 환경과 매퍼 등록을 설정한다. `jdbc.properties`의 주소를 `${jdbc.url}`로 읽고, 교재의 독립 실행 예제는 `transactionManager type="JDBC"`와 `dataSource type="POOLED"`를 쓴다. `<mapper resource="..."/>`는 XML 경로, `<mapper class="..."/>`는 인터페이스 전체 이름으로 등록한다.
+
+```java
+try (SqlSession session = factory.openSession()) {
+    GoodsMapper mapper = session.getMapper(GoodsMapper.class);
+    List<GoodsVo> goods = mapper.listGoods();
+}
+```
+
+`SqlSessionFactory`는 설정을 읽어 한 번 준비하고 재사용한다. 위 코드는 작업에 사용할 세션을 열고, Mapper를 얻은 뒤 `listGoods()`에서 조회 SQL을 실행한다. 세션을 직접 열어 기본 설정으로 쓰기 작업을 했다면 `session.commit()`으로 변경을 확정한다.
+
+## MyBatis XML과 애너테이션
+
+교재의 XML 예제는 `session.selectList("mybatis.goodsMapper.listgoods")`처럼 `namespace.id`로 호출한다. Mapper 인터페이스와 XML을 연결하려면 다음처럼 `namespace`를 인터페이스 전체 이름에, `id`를 메서드 이름에 맞춘다.
+
+```java
+List<GoodsVo> findByCode(@Param("code") String productCode);
+int insertGoods(GoodsVo vo);
+```
+
+```xml
+<mapper namespace="com.example.GoodsMapper">
+    <select id="findByCode" resultType="com.example.GoodsVo">
+        SELECT code, name, price, maker
+        FROM goodsinfo
+        WHERE code = #{code}
+    </select>
+    <insert id="insertGoods">
+        INSERT INTO goodsinfo (code, name, price, maker)
+        VALUES (#{code}, #{name}, #{price}, #{maker})
+    </insert>
+</mapper>
+```
+
+동일한 SQL을 인터페이스의 `@Select`, `@Insert`에 둘 수도 있다. `resultType`은 결과 한 행을 매핑할 타입이며, 컬럼과 속성이 대응하면 자동 매핑을 활용할 수 있다. 이름이 다르면 별칭이나 매핑 설정을 사용한다.
+
+> [!question] `GoodsVo vo`에서 vo는 무엇인가요?
+> GoodsVo는 상품 정보를 담는 클래스이고, vo는 메서드가 받은 상품 객체를 가리키는 매개변수 이름이다. `#{price}`는 그 객체의 price 속성을 읽는다. 단일 값 조회 예제에서는 `@Param("code")`에 지정한 이름이 XML의 `#{code}`와 연결된다.
+
+`#{...}`는 JDBC의 `?`로 처리되어 값을 바인딩한다. 매퍼 SQL의 `${...}`는 문자열을 SQL에 직접 삽입한다. 일반 데이터 값은 `#{...}`를 사용하고, 동적으로 SQL 식별자를 고를 때는 미리 허용한 이름만 사용한다.
+
+## MyBatis-Spring 연동과 기술 비교
+
+`SqlSessionFactoryBean`에는 MyBatis 설정 경로와 Spring의 DataSource를 연결한다. `context:component-scan`은 Service 같은 컴포넌트를, `mybatis-spring:scan`은 Mapper 인터페이스에 대응하는 프록시를 등록한다. Service는 이 Mapper를 생성자로 받아 호출한다. Mapper 전용 패키지나 `@Mapper` 필터로 스캔을 좁히면 서비스 인터페이스가 Mapper 후보로 잡히는 일을 피할 수 있다. 트랜잭션 관리자와 MyBatis가 같은 DataSource를 쓰도록 구성하면 Mapper 작업이 Spring 트랜잭션에 참여한다.
+
+| 비교 | JdbcTemplate | MyBatis |
+| --- | --- | --- |
+| SQL 위치 | 보통 DAO의 자바 코드 | Mapper XML이나 인터페이스의 애너테이션 |
+| 파라미터 | `?`와 전달 순서 | `#{...}`와 파라미터 이름 또는 객체 속성 |
+| 결과 처리 | RowMapper에 행 변환 방법을 지정 | 컬럼과 속성을 매핑 |
+| 동적 SQL | 자바에서 SQL 조각과 바인딩 값을 구성 | XML의 `<if>`, `<where>`, `<foreach>` 활용 |
+
+`RowMapper`는 조회된 한 행을 객체로 바꾼다. MyBatis의 Mapper는 호출할 자바 메서드를 SQL에 연결한다. SQL을 직접 관리하면서 조건이 많이 달라지는 조회라면 MyBatis XML에서 SQL 구조와 조건을 함께 읽을 수 있다.

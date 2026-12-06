@@ -1,6 +1,6 @@
 ---
 type: index
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 ---
 
 # 개발 공부 위키 인덱스
